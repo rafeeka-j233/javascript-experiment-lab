@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student record management and academic performance dashboard built with HTML, CSS and JavaScript.">
+  <title>Student Record Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>Student<span class="brand-light">Explorer</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#students">▤ <span>Students</span></a>
+        <a class="nav-link" href="#add-student">＋ <span>Add student</span></a>
+        <a class="nav-link" href="#analytics">▥ <span>Analytics</span></a>
+        <a class="nav-link" href="#activity">◷ <span>Recent activity</span></a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>Local workspace</span><small>JavaScript Lab Project</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">STUDENT MANAGEMENT</p><h1>Student Record Explorer</h1></div>
+        <button class="button button-outline theme-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button>
+      </header>
+
+      <section id="dashboard" class="section-block">
+        <div class="welcome-row"><div><h2>Overview</h2><p class="muted">A quick look at your student records and academic performance.</p></div><button class="button button-outline" id="resetButton" type="button">↻ Reset sample data</button></div>
+        <div class="stats-grid" aria-label="Student statistics">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▤</span><span class="stat-label">TOTAL STUDENTS</span></div><div class="stat-value" id="totalStudents">0</div><p class="stat-hint">Records currently saved</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">◉</span><span class="stat-label">AVERAGE MARK</span></div><div class="stat-value" id="averageMark">0.0</div><p class="stat-hint">Out of 100 marks</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">↗</span><span class="stat-label">HIGHEST MARK</span></div><div class="stat-value" id="highestMark">—</div><p class="stat-hint" id="highestStudent">No records yet</p></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">★</span><span class="stat-label">PASS RATE</span></div><div class="stat-value" id="passRate">0%</div><p class="stat-hint">Students scoring 50 or above</p></article>
+        </div>
+      </section>
+
+      <section id="add-student" class="panel section-block">
+        <div class="panel-heading"><div><p class="eyebrow">RECORD DETAILS</p><h2 id="formHeading">Add a student</h2><p class="muted">Enter the student's details below.</p></div><span class="heading-symbol">＋</span></div>
+        <form id="studentForm" novalidate>
+          <input type="hidden" id="editId">
+          <div class="form-grid">
+            <label>Student name<input id="studentName" type="text" placeholder="e.g. Asha Kumar" maxlength="60" autocomplete="off" required><small>Use letters, spaces, apostrophes, dots or hyphens.</small></label>
+            <label>Subject<input id="studentSubject" type="text" placeholder="e.g. Computer Science" maxlength="60" autocomplete="off" required><small>Enter a valid subject name.</small></label>
+            <label>Mark (0–100)<input id="studentMark" type="number" min="0" max="100" step="1" placeholder="e.g. 92" required><small>Enter a whole number from 0 to 100.</small></label>
+          </div>
+          <div class="form-actions"><button class="button button-primary" id="saveButton" type="submit">＋ Add student</button><button class="button button-muted hidden" id="cancelEditButton" type="button">Cancel edit</button></div>
+        </form>
+        <p class="message" id="formMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="students" class="panel section-block">
+        <div class="panel-heading records-heading"><div><p class="eyebrow">YOUR DATA</p><h2>Student records</h2><p class="muted">Search, filter, view and manage student information.</p></div><div class="data-actions"><button class="button button-outline" id="exportButton" type="button">↓ Export JSON</button><button class="button button-primary" id="importButton" type="button">↑ Import JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name or subject..."></label><select id="subjectFilter" aria-label="Filter by subject"><option value="">All subjects</option></select><select id="sortSelect" aria-label="Sort records"><option value="default">Sort: Default</option><option value="name">Name: A–Z</option><option value="markHigh">Mark: Highest first</option><option value="markLow">Mark: Lowest first</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>SUBJECT</th><th>MARK</th><th>GRADE</th><th>ACTIONS</th></tr></thead><tbody id="studentTableBody"></tbody></table><div class="empty-state hidden" id="emptyState"><div class="empty-icon">▤</div><strong>No students found</strong><p>Try another search or add a new student record.</p></div></div>
+        <div class="table-footer"><span id="recordCount">Showing 0 records</span><span>Saved automatically in this browser</span></div><p class="message" id="fileMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="analytics" class="section-block">
+        <div class="section-intro"><p class="eyebrow">PERFORMANCE INSIGHTS</p><h2>Analytics</h2><p class="muted">Explore subject averages and grade distribution. Charts update whenever records change.</p></div>
+        <div class="analytics-grid">
+          <article class="panel chart-panel"><div class="chart-heading"><div><h3>Average marks by subject</h3><p class="muted">Select a bar to filter the student list.</p></div><span class="chart-tag">SUBJECTS</span></div><div id="subjectChart" class="chart-area"></div></article>
+          <article class="panel chart-panel"><div class="chart-heading"><div><h3>Grade distribution</h3><p class="muted">Number of students in each grade.</p></div><span class="chart-tag">GRADES</span></div><div id="gradeChart" class="chart-area"></div></article>
+        </div>
+      </section>
+
+      <section id="activity" class="panel section-block">
+        <div class="panel-heading"><div><p class="eyebrow">LATEST UPDATES</p><h2>Recent activity</h2><p class="muted">A history of the latest changes made to your records.</p></div><button class="button button-outline" id="clearActivityButton" type="button">Clear history</button></div>
+        <div id="activityList" class="activity-list"></div>
+      </section>
+
+      <footer>Student Record Explorer <span>•</span> JavaScript Experiment Lab</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalStudentName">
+    <div class="student-modal"><button class="modal-close" id="closeModalButton" type="button" aria-label="Close details">×</button><p class="eyebrow">STUDENT PROFILE</p><div class="profile-avatar" id="modalAvatar">ST</div><h2 id="modalStudentName">Student name</h2><p class="muted" id="modalSubject">Subject</p><div class="profile-grid"><div><span>MARK</span><strong id="modalMark">0/100</strong></div><div><span>GRADE</span><strong id="modalGrade">—</strong></div><div><span>PERFORMANCE</span><strong id="modalPerformance">—</strong></div></div><button class="button button-primary modal-done" id="modalDoneButton" type="button">Done</button></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
