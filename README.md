@@ -10,6 +10,15 @@ Student Record Explorer brings student information and academic insights togethe
 
 A browser-based student management application featuring a clean interface, interactive analytics and convenient record management tools.
 
+## Live Demo
+
+Try the Student Record Explorer here:
+
+"Open Student Record Explorer"
+https://rafeeka-j233.github.io/java-experiment-lab/
+
+The project is hosted using GitHub Pages.
+
 ## Features
 
 ### Student Management
