@@ -1,53 +1,156 @@
 # Student Record Explorer
 
-A responsive student record management dashboard built with HTML, CSS and vanilla JavaScript for the JavaScript Experiment Lab.
+**A simple, interactive and responsive web application for managing student records and exploring academic performance.**
+
+Student Record Explorer brings student information and academic insights together in one place. It provides an intuitive interface to organise records, monitor performance and visualise academic data.
+
+---
+
+## Project Preview
+
+A browser-based student management application featuring a clean interface, interactive analytics and convenient record management tools.
 
 ## Features
-- Add, edit, view and delete student records
-- Search by name or subject, filter by subject, and sort records
-- Dashboard statistics: total students, average mark, highest mark and pass rate
-- Automatic grade calculation
-- Interactive subject-average bars (click a subject to filter the records)
-- Grade-distribution donut chart
-- Strong form validation and duplicate-record prevention
-- Recent activity history saved in localStorage
-- Dark mode with saved preference
-- Import and export student records as JSON
-- Browser localStorage persistence
-- Responsive layout for desktop, tablet and mobile
 
-## Project structure
+### Student Management
+- Add new student records with validated details.
+- View individual student profiles.
+- Edit existing student information.
+- Delete records with confirmation.
+- Search students by name or subject.
+
+### Academic Analytics
+- View the total number of students.
+- Calculate average marks and identify the highest scorer.
+- Analyse subject-wise academic performance.
+- Explore grade distribution through interactive charts.
+- Track recent record activities.
+
+### User Experience
+- Clean and responsive interface.
+- Light and dark theme support.
+- Subject filters and sorting options.
+- Form validation for accurate data entry.
+- Persistent browser storage using LocalStorage.
+
+### Data Management
+- Export student records as JSON.
+- Import previously exported JSON files.
+- Retain records across browser refreshes.
+
+---
+
+## Technology Stack
+
+| Technology | Role |
+|---|---|
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript (ES6+) | Application logic and interactivity |
+| Browser LocalStorage | Data persistence |
+
+---
+
+## Project Structure
+
 ```text
-student-record-explorer/
-|-- index.html
-|-- style.css
-|-- script.js
-|-- README.md
+java-experiment-lab/
+│
+├── index.html       # Main application
+├── style.css        # Design and styling
+├── script.js        # Application functionality
+└── README.md        # Project documentation
 ```
 
-## Run locally
-1. Open this folder in Visual Studio Code.
-2. Open `index.html` with Live Server, or open it directly in a browser.
-3. Add or edit student records and explore the dashboard, charts and activity history.
+---
 
-No backend, database, Node.js or build process is required.
+## Getting Started
 
-## JavaScript concepts demonstrated
-- Variables, constants, functions and event listeners
-- Arrays and array methods (`map`, `filter`, `reduce`, `find`, `sort`)
-- Objects and template literals
-- DOM selection and dynamic element creation
-- Form validation and regular expressions
-- JSON parsing/stringification and browser File API
-- localStorage for persistent browser data
-- SVG elements for data visualization
+### Prerequisites
+- A modern web browser.
+- Visual Studio Code (recommended).
+- Live Server extension (optional).
 
-## Deploy with GitHub Pages
-1. Create a GitHub repository and upload all four files to the repository root.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder, then save.
-5. Wait for GitHub Pages to publish the site. Copy the URL shown in the Pages section.
+### Installation
 
-## Data storage note
-Student records, theme preference and recent activity are stored in the current browser using localStorage. Data is not shared between browsers or devices. Export JSON regularly to keep a backup.
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/YOUR-USERNAME/java-experiment-lab.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd java-experiment-lab
+```
+
+**3. Open the project**
+
+```bash
+code .
+```
+
+**4. Run the application**
+
+Open `index.html` using Live Server or open the file directly in your browser.
+
+---
+
+## Live Demo
+
+**[Open Student Record Explorer](YOUR-GITHUB-PAGES-URL)**
+
+---
+
+## Application Workflow
+
+1. Enter student details through the add-student form.
+2. Manage records using the available edit and delete actions.
+3. Search and filter students to find specific records.
+4. View individual student profiles.
+5. Explore performance insights through analytics.
+6. Import or export records for data management.
+
+---
+
+## Key Concepts Demonstrated
+
+This project applies practical JavaScript concepts, including:
+
+- Variables, functions and event listeners.
+- Arrays, objects and array methods.
+- DOM manipulation and dynamic rendering.
+- Form handling and input validation.
+- Conditional logic and iteration.
+- Searching, filtering and sorting.
+- JSON parsing and data exchange.
+- LocalStorage and browser-based persistence.
+
+---
+
+## Future Scope
+
+- Backend integration with a database.
+- User authentication and role-based access.
+- Cloud synchronisation.
+- Advanced academic performance reports.
+- PDF report generation.
+
+---
+
+## Project Information
+
+| Detail | Description |
+|---|---|
+| Project | Student Record Explorer |
+| Repository | java-experiment-lab |
+| Category | Web Development |
+| Type | Frontend Web Application |
+| Status | Developed |
+
+---
+
+**Built with HTML, CSS and JavaScript.**
+
+*Organising student information. Understanding academic progress.*
