@@ -97,12 +97,6 @@ Open `index.html` using Live Server or open the file directly in your browser.
 
 ---
 
-## Live Demo
-
-**[Open Student Record Explorer](YOUR-GITHUB-PAGES-URL)**
-
----
-
 ## Application Workflow
 
 1. Enter student details through the add-student form.
