@@ -15,7 +15,7 @@ A browser-based student management application featuring a clean interface, inte
 Try the Student Record Explorer here:
 
 "Open Student Record Explorer"
-https://rafeeka-j233.github.io/java-experiment-lab/
+https://rafeeka-j233.github.io/javascript-experiment-lab/
 
 The project is hosted using GitHub Pages.
 
